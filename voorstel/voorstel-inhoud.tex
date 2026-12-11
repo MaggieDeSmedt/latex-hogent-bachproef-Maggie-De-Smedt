@@ -14,71 +14,80 @@
 
 \section{Inleiding}%
 \label{sec:inleiding}
+De meeste software en hardware in muziekproductie zijn ontworpen om muziek binnen het twaalftoonssysteem (12-TET) te componeren, waarbij een octaaf visueel en technisch wordt vastgelegd in een statisch raster van twaalf halve tonen. MIDI (Musical Instrument Digital Interface), de standaardtaal waarmee software en instrumenten noot- en speelsignalen uitwisselen, sluit daar van nature op aan. Dit zorgt ervoor dat muzikanten die voornamelijk microtonale of andere niet-westerse muziek componeren omslachtige technische omwegen moeten gebruiken \autocite{Volk2012, Hirai2022}. Denk aan manuele pitch-bend-automatisatie of het hertoewijzen van MIDI-kanalen, terwijl de visuele weergave op het scherm niet overeenkomt met de werkelijke toonhoogtes. Hoewel er reeds experimentele interfaces bestaan voor microtonale invoer zoals het werk van \textcite{Hirai2022, Hirai2025, Prechtl2012}, blijven veel oplossingen beperkt tot vaste lay-outs of ontbreekt een open, webgebaseerde applicatie die flexibel meebeweegt met uiteenlopende toonstelsels \autocite{Buffa2022}.
 
-Waarover zal je bachelorproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+Deze bachelorproef richt zich op frontend- en audio-softwareontwikkelaars die webgebaseerde muziekinterfaces bouwen. Zij vormen de doelgroep die een herbruikbare opzet kan inzetten om het voor componisten en producers buiten het 12-toonskader eenvoudiger te maken om hun stemmingen te gebruiken. Als concrete toepassingscasus staat een webgebaseerde muziekproductie-interface centraal die niet-westerse en alternatieve stemmingen ondersteunt.
 
-\begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
-\end{itemize}
+De centrale onderzoeksvraag in dit onderzoek is: \emph{Hoe kan een webgebaseerde gebruikersinterface voor muziekproductie ontworpen worden zodat deze technisch en visueel de mogelijkheid biedt om microtonale of niet-westerse muziek te componeren en hoe deze presteert op vlak van invoerfoutpercentages, aanpasbaarheid, technische prestaties en de System Usability Scale (SUS) ten opzichte van een 12-toonsweergave?}
 
-Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+In dit voorstel wordt er een literatuurstudie uitgevoerd die de volgende vragen beantwoordt:
+\begin{enumerate}
+    \item Probleemdomein 
+    \begin{enumerate}
+        \item \label{deelvraag1} Welke specifieke visuele en functionele beperkingen ervaren muzikanten wanneer zij microtonale of niet-westerse muziek willen maken in een klassieke 12-toonsweergave?        
+        \item \label{deelvraag2} Welke technische omwegen gebruiken muzikanten nu in hun muzieksoftware om alternatieve stemmingen te kunnen spelen?
+        \item \label{deelvraag3} Waarom schieten de bestaande oplossingen voor microtonale muziek tekort op het gebied van visuele feedback op het scherm?
+        
+    \end{enumerate}
+    \item Oplossingsdomein
+    \begin{enumerate}
+        \item \label{deelvraag4} Op welke wijze kunnen verschillende toonstelsels en stemmingen in een gemeenschappelijk datamodel worden gezet en omgezet naar een interactieve webinterface?
+        \item \label{deelvraag5} Hoe kan de gebruikersinterface zich automatisch aanpassen wanneer een gebruiker kiest voor een andere stemming of niet-westerse toonladder?
+        \item \label{deelvraag6} Hoe kunnen visuele elementen zoals kleur en vormverandering zo worden ingezet dat de cognitieve belasting voor de muzikant bij het componeren wordt geminimaliseerd?
+    \end{enumerate}
+\end{enumerate}
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
-
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
-
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
 
 %---------- Stand van zaken ---------------------------------------------------
 
-\section{Literatuurstudie}%
+\section{Literatuurstudie}
 \label{sec:literatuurstudie}
+Om de onderzoeksvraag te kunnen beantwoorden, moet eerst worden onderzocht welke beperkingen en technische omwegen componisten ervaren wanneer ze microtonale of niet-westerse muziek willen creëren, waarom de huidige oplossingen tekortschieten en op welke manieren een webgebaseerde interface dit visueel en structureel kan verbeteren.
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+\subsection{Beperkingen van 12-TET en huidige omwegen}
+\label{subsec:probleemdomein}
+In digitale muziekproductie vormen DAW's en de standaard MIDI-piano-roll de dominante omgeving om muziek te componeren en te bewerken \autocite{Volk2012}. Deze interfaces verdelen een octaaf visueel en technisch in een vast raster van twaalf gelijke halve tonen (12-TET). Voor westerse muziek biedt die vaste indeling duidelijkheid, maar zodra muzikanten werken met niet-westerse toonstelsels of met alternatieve microtonale verdelingen, ontstaan er duidelijke visuele en functionele beperkingen \autocite{Volk2012, Hirai2022}. Voorbeelden zijn toonstelsels uit Turkse \textit{makam} of Indiase klassieke muziek. Omdat een piano-roll uitgaat van twaalf vaste stappen per octaaf, kunnen intervallen die tussen deze halve tonen vallen niet rechtstreeks als afzonderlijke rijen worden weergegeven of aangeklikt \autocite{Hirai2022}. Daarnaast sluit de klavierindeling van witte en zwarte toetsen niet aan op de intervalstructuur van niet-westerse toonladders, waardoor de visuele lay-out voor de componist misleidend wordt \autocite{Volk2012}.
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+Om deze structurele beperking in bestaande muzieksoftware te omzeilen, zijn muzikanten aangewezen op technische omwegen. Een veelgebruikte methode is manuele pitch-bend-automatisatie, waarbij de toonhoogte van een standaard 12-TET-noot achteraf via automatisatiecurven wordt bijgestuurd om de gewenste microtonale afwijking te benaderen. Omdat een klassiek pitch-bend-signaal doorgaans op een volledig MIDI-kanaal tegelijk werkt, moeten akkoorden met meerdere microtonale noten vaak worden opgesplitst over afzonderlijke MIDI-kanalen \autocite{Hirai2022}. Hoewel uitbreidingen zoals MIDI Polyphonic Expression (MPE) per noot afzonderlijke toonhoogte- en expressiedata toestaan \autocite{Su2026}, blijft het bewerken van dergelijke projecten in een klassieke sequencer arbeidsintensief en foutgevoelig. 
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+Er is reeds onderzoek gedaan naar alternatieve en microtonale invoerinterfaces maar veel bestaande oplossingen komen tekort op het vlak van visuele feedback op het scherm \autocite{Prechtl2012, Hirai2022}. \textcite{Prechtl2012} beschrijven bijvoorbeeld isomorfe en aangepaste klavierlay-outs waarmee microtonale intervallen fysiek of op het scherm bespeelbaar worden. Alleen zijn dergelijke ontwerpen vaak gebonden aan één specifieke toonverdeling of vereisen dat de gebruiker een volledig nieuwe lay-out aanleert. Recenter onderzochten \textcite{Hirai2022} en \textcite{Hirai2025} methoden om microtonale toonhoogtes directer zichtbaar en bewerkbaar te maken binnen digitale compositie-omgevingen. Ondanks deze vooruitgang blijft het probleem bestaan dat de meeste tools ofwel statisch gekoppeld zijn aan vaste tabellen en schalen, ofwel niet als open, webgebaseerde interface beschikbaar zijn die onmiddellijk meebeweegt wanneer een componist van stemming wisselt \autocite{Buffa2022}.
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+\subsection{Datamodellen, dynamische interfaces en visuele ondersteuning}%
+\label{subsec:oplossingsdomein}
+Om uiteenlopende toonstelsels in één omgeving te ondersteunen zonder het 12-TET uit te sluiten, wijst de vakliteratuur op het belang van een abstract, wiskundig stemmingsmodel dat losstaat van de visuele weergave. Toonhoogtes en intervallen kunnen daarbij worden uitgedrukt in frequentieverhoudingen (zoals bij reine stemmingen), logaritmische eenheden zoals cents, of gelijke verdelingen per octaaf \autocite{Sethares2005}. Door dergelijke stemmingen onder te brengen in een uniform datamodel kan een applicatie elke toonhoogte dynamisch berekenen en vertalen naar klank via moderne webstandaarden zoals de Web Audio API \autocite{Buffa2022}.
 
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
+Wanneer het datamodel losgekoppeld is van vaste MIDI-nootnummers, kan de gebruikersinterface zich op het scherm dynamisch aanpassen zodra een gebruiker een andere stemming of niet-westerse toonladder selecteert \autocite{Hirai2025, Buffa2022}. In de literatuur rond webgebaseerde audio-applicaties benadrukken \textcite{Buffa2022} dat modulaire webarchitectuur het mogelijk maakt om zowel de audioprocessing als de visuele componenten realtime te herconfigureren zonder externe plug-ins. Dit betekendt dat het verticale raster van een sequencer zich kan herschikken op basis van het aantal tonen in de gekozen stemming, waarbij de afstand tussen rijen of de positie van noten overeenkomt met de werkelijke intervalgrootte in plaats van een vast 12-toonsstramien \autocite{Hirai2022, Hirai2025}.
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+Tot slot is een flexibel raster alleen effectief wanneer visuele elementen de cognitieve belasting tijdens het componeren beperken \autocite{Prechtl2012}. Bij een groter of onbekend aantal tonen per octaaf verliezen componisten snel het overzicht als alle rijen er identiek uitzien \autocite{Prechtl2012}. Door gebruik te maken van doelgerichte kleurcodering, contrastverschillen en vorm- of lijnmarkeringen wordt de visuele herkenbaarheid vergroot en neemt de zoek- en denkbelasting af \autocite{Prechtl2012, Hirai2025}. Zo kunnen er bijvoorbeeld verschillende kleuren gebruikt worden om grondtonen, octaafgrenzen en veelgebruikte intervallen binnen een gekozen schaal te accentueren.
 
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
+Om de onderzoeksvraag te beantwoorden worden een webgebaseerd proof-of-concept en een vergelijkend experiment uitgevoerd. De evaluatie focust op objectieve gedrags- en prestatiemetingen, zodat zowel de werking voor de gebruiker als de onderliggende softwarekwaliteit met meetbare data wordt onderbouwd.
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+Als eerste wordt er een literatuurstudie uitgevoerd waarvan de duur wordt geschat op 2 tot 3 weken. Er wordt onderzocht welke beperkingen en technische omwegen componisten ervaren wanneer ze microtonale of niet-westerse muziek willen creëren, waarom de huidige oplossingen tekortschieten en op welke manieren een webgebaseerde interface dit visueel en structureel kan verbeteren.
+\textit{Deliverable:} literatuurstudie.
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+Vervolgens wordt de proof-of-concept gemaakt met de verkregen informatie uit de literatuurstudie. De ontwikkeling van de webapplicatie wordt geschat op 6 tot 7 weken.
+\textit{Deliverable:} werkend proof-of-concept.
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+Wanneer er een werkend proof-of-concept is, wordt een gecontroleerd experiment uitgevoerd om de invoerfoutpercentages, taakuitvoeringstijd en System Usability Scale van de dynamische weergave te vergelijken met een vaste 12-TET-weergave.
+Deelnemers met basiskennis van digitale muziekproductie voeren hiervoor drie gestandaardiseerde opdrachten uit in zowel de 12-toonsweergave als de dynamische weergave. Bij de eerste taak voeren testpersonen een vooraf opgegeven reeks intervallen of muzikaal motief in een alternatieve stemming in, waarbij de benodigde uitvoeringstijd in seconden wordt geregistreerd. Tijdens de tweede taak ligt de focus op invoernauwkeurigheid en wordt bijgehouden hoeveel foute noten, verkeerde intervallen en acties zoals ongedaan maken of verwijderen nodig zijn om de opdracht foutloos af te ronden. In de derde taak passen deelnemers een bestaand patroon aan nadat er gewisseld is van stemming, waarbij opnieuw zowel de tijd als het aantal fouten wordt gemeten. Aansluitend vullen de deelnemers de gestandaardiseerde System Usability Scale (SUS) in om de ervaren gebruiksvriendelijkheid te kwantificeren.
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+Parallel aan de gebruikstesten worden tijdens de ontwikkeling gerichte technische prestatiemetingen uitgevoerd. Hierbij worden de algemene webprestaties, toegankelijkheid en codekwaliteit geëvalueerd via Google Lighthouse. Daarnaast wordt via tijdsmetingen in de code en de browser-profiler gemeten hoe snel het raster opnieuw wordt getekend bij een stemmingswissel, en hoe groot de vertraging is tussen een invoer-event en het aansturen van het geluid.
+Deze testen worden naar schatting binnen 3 weken uitgevoerd.
+\textit{Deliverables:} testprotocol, geanonimiseerde meetdata en benchmarkresultaten.
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+Na het verzamelen van de data wordt deze verwerkt en uitgechreven in een bachelorproef. Hiervoor wordt 2 tot 3 weken voorzien.
+\textit{Deliverable:} definitieve bachelorproeftekst.
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+Voor de ontwikkeling en metingen worden TypeScript, React en Tailwind CSS ingezet voor het datamodel en de modulaire interface, standaard web-rendering (zoals HTML/CSS Grid, SVG of Canvas) voor het dynamische raster en de Web Audio API voor directe klanksynthese zonder externe plug-ins. De testen worden uitgevoerd op een laptop met aangesloten hoofdtelefoon.
 
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
-
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
-
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
+Met de resultaten van dit onderzoek kunnen frontend- en audio-softwareontwikkelaars een herbruikbare opzet gebruiken om webgebaseerde muziekinterfaces te bouwen die ook alternatieve en niet-westerse stemmingen ondersteunen. De grootste meerwaarde zit in een laagdrempelige webapplicatie met duidelijke visuele accenten zodat het overzicht bewaard wordt zonder onnodige denkbelasting. Zo kunnen ontwikkelaars de instapdrempel verlagen en wordt het voor componisten en producers buiten het 12-TET eenvoudiger om met hun eigen stemmingen te werken.
+Er wordt verwacht dat de algemene score van de testen bij de 12-TET-opdracht beter zal zijn dan bij de opdrachten met een microtonale schaal. Dit komt vooral door het verschil in ervaring die de testers hebben met beide toonstelsels: omdat muzikanten doorgaans vertrouwd zijn met het standaard twaalftoonsraster, kost het invoeren op een onbekend raster meer denkbelasting en is de kans op vergissingen groter.
 
